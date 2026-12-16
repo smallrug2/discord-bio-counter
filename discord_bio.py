@@ -20,6 +20,8 @@ import argparse
 import sys
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 
 def utf16_len(s):
     """Length of string in UTF-16 code units (Discord-style count)."""
@@ -43,6 +45,7 @@ def read_bio(args):
 
 def build_parser():
     p = argparse.ArgumentParser(description="Build bio text with UTF-16 char counting.")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--text", action="append", default=[],
                    help="Bio line (repeatable; joined with newlines).")
     p.add_argument("--input", default=None,
